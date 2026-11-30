@@ -42,6 +42,22 @@
   --brand-blue: oklch(0.65 0.20 240);
   --brand-purple: oklch(0.60 0.25 300);
   --brand-dark: oklch(0.12 0.03 280);
+
+  /* Tokens del rediseño (docs/design/home-final.html). Prefijo idv- para no chocar con los de shadcn. */
+  --idv-bg: #FFFFFF;
+  --idv-alt: #F4F3FB;
+  --idv-card: #FFFFFF;
+  --idv-soft: #F7F7FB;
+  --idv-ink: #14152B;
+  --idv-muted: #4A4B63;
+  --idv-subtle: #5E5F78;
+  --idv-line: #E6E6EF;
+  --idv-accent: #5B4BE0;
+  --idv-accent-ink: #FFFFFF;
+  --idv-chip: #EEEBFF;
+  --idv-ok-bg: #E7F6EC;
+  --idv-ok-ink: #1E6B3A;
+  --idv-shadow: 0 12px 32px rgba(20,21,43,.08);
 }
 
 .dark {
@@ -77,14 +93,40 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
+
+  --idv-bg: #0A0B1A;
+  --idv-alt: #0F1126;
+  --idv-card: #14162E;
+  --idv-soft: #1A1C38;
+  --idv-ink: #F2F2F7;
+  --idv-muted: #B8B9CC;
+  --idv-subtle: #A3A4BC;
+  --idv-line: #2A2D4A;
+  --idv-accent: #A99FFF;
+  --idv-accent-ink: #0A0B1A;
+  --idv-chip: #24264A;
+  --idv-ok-bg: #163322;
+  --idv-ok-ink: #8FE0A9;
+  --idv-shadow: 0 12px 32px rgba(0,0,0,.4);
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), 'Inter', sans-serif;
+  --color-bg: var(--idv-bg);
+  --color-alt: var(--idv-alt);
+  --color-soft: var(--idv-soft);
+  --color-ink: var(--idv-ink);
+  --color-subtle: var(--idv-subtle);
+  --color-line: var(--idv-line);
+  --color-accent-ink: var(--idv-accent-ink);
+  --color-chip: var(--idv-chip);
+  --color-ok-bg: var(--idv-ok-bg);
+  --color-ok-ink: var(--idv-ok-ink);
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
+  --color-card: var(--idv-card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -92,9 +134,9 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-muted: var(--idv-muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
+  --color-accent: var(--idv-accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -128,7 +170,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-bg text-ink;
   }
 }
 
@@ -352,4 +394,29 @@
   width: 200px;
   height: 1px;
   background: linear-gradient(90deg, transparent, #4FACFE, #7C6DFB, #C56CF0, transparent);
+}
+
+/* ===== Rediseño de la home: utilidades y animaciones ===== */
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: clamp(20px, 5vw, 64px); padding-right: clamp(20px, 5vw, 64px); box-sizing: border-box; }
+.grad { background: linear-gradient(90deg, #4FACFE, #7C6DFB 50%, #C56CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn-grad { background: linear-gradient(90deg, #4FACFE, #7C6DFB 55%, #C56CF0); color: #0A0B1A !important; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--idv-accent); }
+.lift { transition: transform .2s ease, box-shadow .2s ease; }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--idv-shadow); }
+
+@keyframes hvIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes hvBar { from { width: 0; } to { width: 60%; } }
+@keyframes hvPulse { 0% { box-shadow: 0 0 0 0 rgba(124,109,251,.6); } 70% { box-shadow: 0 0 0 10px rgba(124,109,251,0); } 100% { box-shadow: 0 0 0 0 rgba(124,109,251,0); } }
+@keyframes hvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.hv-card { animation: hvIn .7s ease-out both; }
+.hv-bar { animation: hvBar 1.4s .4s cubic-bezier(.2,.7,.2,1) both; }
+.hv-step { animation: hvIn .5s ease-out both; }
+.hv-pulse { animation: hvPulse 2s 1.8s infinite; }
+.hv-float { animation: hvFloat 5s ease-in-out infinite; }
+.hv-float2 { animation-duration: 6s; animation-delay: -2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-card, .hv-bar, .hv-step, .hv-pulse, .hv-float { animation: none !important; }
+  .lift { transition: none; }
+  .lift:hover { transform: none; }
 }
