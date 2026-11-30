@@ -49,13 +49,27 @@ body{margin:0}
 .hv-float2{animation-duration:6s;animation-delay:-2s}
 @supports (animation-timeline:view()){.rv>*{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
 @media (prefers-reduced-motion:reduce){.hv-card,.hv-bar,.hv-step,.hv-pulse,.hv-float,.rv>*{animation:none !important}.lift,.idv a[href="#contacto"]{transition:none}.lift:hover,.idv a[href="#contacto"]:hover{transform:none}}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0;text-align:left}
+.fld label{font-size:14px;font-weight:600;color:#F2F2F7}
+.fld .opt{font-weight:500;color:#A3A4BC}
+.fld input,.fld select,.fld textarea{font:inherit;font-size:16px;color:#F2F2F7;background:#0F1126;border:1px solid #3A3D5C;border-radius:12px;padding:13px 14px;min-height:48px;box-sizing:border-box;width:100%}
+.fld textarea{min-height:132px;resize:vertical;line-height:1.5}
+.fld input::placeholder,.fld textarea::placeholder{color:#8B8CA6}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid #A99FFF;outline-offset:1px;border-color:#A99FFF}
+.send{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:16px;padding:16px 28px;border-radius:999px;min-height:52px}
+.send[disabled]{opacity:.7;cursor:progress}
+.ghost{border:1px solid #3A3D5C;background:transparent;color:#F2F2F7;cursor:pointer;font:inherit;font-weight:600;padding:13px 22px;border-radius:999px;min-height:48px}
+.ccols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,80px);align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:899px){.ccols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:559px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </helmet>
 <div class="{{rootClass}}" style="width:100%;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
 
 <div style="background:#0A0B1A;color:#F2F2F7;border-bottom:1px solid #1C1E36">
 <header class="wrap" style="display:flex;align-items:center;gap:24px;padding-top:18px;padding-bottom:18px">
-<a href="#inicio" aria-label="InternalDevs, inicio" style="display:flex;align-items:center;gap:10px;color:#F2F2F7;text-decoration:none"><img src="/icon.svg" alt="" style="width:36px;height:36px;display:block"><span style="font-family:Manrope,sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">internal devs</span></a>
+<a href="#inicio" aria-label="InternalDevs, inicio" style="display:flex;align-items:center;gap:10px;color:#F2F2F7;text-decoration:none"><img src="/_blob/b9fe802f4b93cc7b5a5dd487b6d80309" alt="" style="width:36px;height:36px;display:block"><span style="font-family:Manrope,sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.01em">internal devs</span></a>
 <nav class="navlinks" aria-label="{{t.navLabel}}" style="gap:28px;font-size:15px;flex:1;margin-left:16px">
 <a href="#servicios" style="color:#B8B9CC;text-decoration:none">{{t.nav1}}</a><a href="#proceso" style="color:#B8B9CC;text-decoration:none">{{t.nav2}}</a><a href="#casos" style="color:#B8B9CC;text-decoration:none">{{t.nav3}}</a><a href="#faq" style="color:#B8B9CC;text-decoration:none">{{t.nav4}}</a>
 </nav>
@@ -137,7 +151,7 @@ body{margin:0}
 </div>
 <div style="flex:1 1 300px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;justify-content:flex-end">
 <span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)">{{t.trustBy}}</span>
-<span style="background:#FFFFFF;border-radius:8px;padding:8px 12px;display:inline-flex;border:1px solid #E6E6EF"><img src="/images/club-envios-logo.png" alt="Club Envíos" style="height:22px;width:auto;display:block"></span>
+<span style="background:#FFFFFF;border-radius:8px;padding:8px 12px;display:inline-flex;border:1px solid #E6E6EF"><img src="/_blob/21b5d38b4cdde998a2e787ea74f43e84" alt="Club Envíos" style="height:22px;width:auto;display:block"></span>
 <span style="font-size:14px;color:var(--muted);max-width:320px">{{t.trustText}}</span>
 </div>
 </section>
@@ -163,9 +177,9 @@ body{margin:0}
 <h2>{{t.svcH2}}</h2>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
-<div class="lift" style="border-radius:16px;border:1px solid var(--line);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)">{{t.s1tag}}</span><h3 style="margin:0;font-size:22px">{{t.s1h}}</h3><p style="margin:0;font-size:15px;color:var(--muted);line-height:1.55;flex:1">{{t.s1p}}</p><p style="margin:0;font-size:14px;font-weight:600">{{t.s1meta}}</p><a href="#contacto" style="font-weight:600">{{t.s1cta}} →</a></div>
-<div class="lift" style="border-radius:16px;border:2px solid var(--accent);background:var(--card);padding:27px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{t.s2tag}}</span><h3 style="margin:0;font-size:22px">{{t.s2h}}</h3><p style="margin:0;font-size:15px;color:var(--muted);line-height:1.55;flex:1">{{t.s2p}}</p><p style="margin:0;font-size:14px;font-weight:600">{{t.s2meta}}</p><a href="#contacto" style="font-weight:600">{{t.s2cta}} →</a></div>
-<div class="lift" style="border-radius:16px;border:1px solid var(--line);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)">{{t.s3tag}}</span><h3 style="margin:0;font-size:22px">{{t.s3h}}</h3><p style="margin:0;font-size:15px;color:var(--muted);line-height:1.55;flex:1">{{t.s3p}}</p><p style="margin:0;font-size:14px;font-weight:600">{{t.s3meta}}</p><a href="#contacto" style="font-weight:600">{{t.s3cta}} →</a></div>
+<div class="lift" style="border-radius:16px;border:1px solid var(--line);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)">{{t.s1tag}}</span><h3 style="margin:0;font-size:22px">{{t.s1h}}</h3><p style="margin:0;font-size:15px;color:var(--muted);line-height:1.55;flex:1">{{t.s1p}}</p><p style="margin:0;font-size:14px;font-weight:600">{{t.s1meta}}</p><a href="#contacto" onClick="{{pickS1}}" style="font-weight:600">{{t.s1cta}} →</a></div>
+<div class="lift" style="border-radius:16px;border:2px solid var(--accent);background:var(--card);padding:27px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">{{t.s2tag}}</span><h3 style="margin:0;font-size:22px">{{t.s2h}}</h3><p style="margin:0;font-size:15px;color:var(--muted);line-height:1.55;flex:1">{{t.s2p}}</p><p style="margin:0;font-size:14px;font-weight:600">{{t.s2meta}}</p><a href="#contacto" onClick="{{pickS2}}" style="font-weight:600">{{t.s2cta}} →</a></div>
+<div class="lift" style="border-radius:16px;border:1px solid var(--line);background:var(--card);padding:28px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)">{{t.s3tag}}</span><h3 style="margin:0;font-size:22px">{{t.s3h}}</h3><p style="margin:0;font-size:15px;color:var(--muted);line-height:1.55;flex:1">{{t.s3p}}</p><p style="margin:0;font-size:14px;font-weight:600">{{t.s3meta}}</p><a href="#contacto" onClick="{{pickS3}}" style="font-weight:600">{{t.s3cta}} →</a></div>
 </div>
 </div>
 </section>
@@ -229,9 +243,9 @@ body{margin:0}
 <section id="casos" class="wrap rv" style="padding-top:clamp(72px,9vw,112px);display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:12px"><span class="eyebrow">{{t.caseTag}}</span><h2>{{t.caseH2}}</h2></div>
 <div style="border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(24px,4vw,48px);display:flex;flex-wrap:wrap;gap:40px;align-items:center">
-<div style="flex:1 1 320px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#FFFFFF"><div style="display:flex;gap:6px;padding:10px 12px;background:#ECECF3"><span style="width:10px;height:10px;border-radius:999px;background:#FF5F57"></span><span style="width:10px;height:10px;border-radius:999px;background:#FEBC2E"></span><span style="width:10px;height:10px;border-radius:999px;background:#28C840"></span></div><img src="/images/caso-plataforma.jpg" alt="{{t.caseImg}}" style="display:block;width:100%;height:auto"></div>
+<div style="flex:1 1 320px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#FFFFFF"><div style="display:flex;gap:6px;padding:10px 12px;background:#ECECF3"><span style="width:10px;height:10px;border-radius:999px;background:#FF5F57"></span><span style="width:10px;height:10px;border-radius:999px;background:#FEBC2E"></span><span style="width:10px;height:10px;border-radius:999px;background:#28C840"></span></div><img src="/_blob/213284ebdfb44ca734ea500c4596bb2f" alt="{{t.caseImg}}" style="display:block;width:100%;height:auto"></div>
 <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:18px">
-<span style="background:#FFFFFF;border-radius:8px;padding:8px 12px;display:inline-flex;align-self:flex-start;border:1px solid #E6E6EF"><img src="/images/club-envios-logo.png" alt="Club Envíos" style="height:26px;width:auto;display:block"></span>
+<span style="background:#FFFFFF;border-radius:8px;padding:8px 12px;display:inline-flex;align-self:flex-start;border:1px solid #E6E6EF"><img src="/_blob/21b5d38b4cdde998a2e787ea74f43e84" alt="Club Envíos" style="height:26px;width:auto;display:block"></span>
 <h3 style="margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.25">{{t.caseH3}}</h3>
 <p style="margin:0;color:var(--muted);line-height:1.55">{{t.caseP}}</p>
 <div style="background:var(--soft);border-radius:14px;padding:18px 20px"><div style="font-size:13px;font-weight:600;color:var(--subtle);margin-bottom:12px">{{t.caseDoH}}</div><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px"><li style="display:flex;align-items:center;gap:12px"><span style="width:22px;height:22px;border-radius:999px;background:var(--ok-bg);color:var(--ok-ink);display:inline-flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span><span>{{t.caseDo1}}</span></li><li style="display:flex;align-items:center;gap:12px"><span style="width:22px;height:22px;border-radius:999px;background:var(--ok-bg);color:var(--ok-ink);display:inline-flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span><span>{{t.caseDo2}}</span></li><li style="display:flex;align-items:center;gap:12px"><span style="width:22px;height:22px;border-radius:999px;background:var(--ok-bg);color:var(--ok-ink);display:inline-flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span><span>{{t.caseDo3}}</span></li></ul></div>
@@ -249,29 +263,71 @@ body{margin:0}
 </section>
 
 <section id="contacto" style="margin-top:clamp(72px,9vw,112px);background:#0A0B1A;color:#F2F2F7">
-<div class="wrap rv" style="padding-top:clamp(64px,9vw,104px);padding-bottom:clamp(64px,9vw,104px);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
-<h2 style="max-width:820px">{{t.finalH2a}} <span class="grad">{{t.finalH2b}}</span></h2>
-<p style="margin:0;font-size:18px;color:#B8B9CC;max-width:620px">{{t.finalSub}}</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-<a class="btn-grad" href="#calendly" style="padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:700">{{t.finalCta}}</a>
-<a href="mailto:info@internaldevs.com" style="border:1px solid #3A3D5C;color:#F2F2F7;padding:15px 27px;border-radius:999px;text-decoration:none;font-weight:600">info@internaldevs.com</a>
+<div class="wrap rv ccols" style="padding-top:clamp(64px,9vw,104px);padding-bottom:clamp(64px,9vw,104px)">
+<div style="display:flex;flex-direction:column;gap:20px">
+<h2>{{t.finalH2a}} <span class="grad">{{t.finalH2b}}</span></h2>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#B8B9CC">{{t.finalSub}}</p>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+<div style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8FE0A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:16px;color:#D6D7E4">{{t.fB1}}</span></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8FE0A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:16px;color:#D6D7E4">{{t.fB2}}</span></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8FE0A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size:16px;color:#D6D7E4">{{t.fB3}}</span></div>
+</div>
+<p style="margin:8px 0 0;font-size:15px;color:#A3A4BC">{{t.fDirect}} <a href="mailto:info@internaldevs.com" style="color:#A99FFF;font-weight:600">info@internaldevs.com</a></p>
+</div>
+<div style="background:#14162E;border:1px solid #2A2D4A;border-radius:20px;padding:clamp(22px,3vw,36px);box-shadow:0 12px 32px rgba(0,0,0,.4)">
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{submit}}" style="display:flex;flex-direction:column;gap:18px">
+<div class="two">
+<div class="fld"><label for="c-nombre">{{t.fName}}</label><input id="c-nombre" name="nombre" type="text" autocomplete="name" required="required" placeholder="{{t.fNamePh}}"></div>
+<div class="fld"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required="required" placeholder="{{t.fEmailPh}}"></div>
+</div>
+<div class="two">
+<div class="fld"><label for="c-empresa">{{t.fCompany}} <span class="opt">{{t.fOptional}}</span></label><input id="c-empresa" name="empresa" type="text" autocomplete="organization" placeholder="{{t.fCompanyPh}}"></div>
+<div class="fld"><label for="c-tipo">{{t.fType}}</label>
+<select id="c-tipo" name="tipo" value="{{tipo}}" onChange="{{pickTipo}}">
+<sc-for list="{{t.tipos}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for>
+</select></div>
+</div>
+<div class="fld"><label for="c-msg">{{t.fMsg}}</label><textarea id="c-msg" name="mensaje" required="required" placeholder="{{t.fMsgPh}}"></textarea></div>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display:flex;gap:10px;align-items:flex-start;background:#3A1620;border:1px solid #7A2E40;border-radius:12px;padding:12px 14px;font-size:15px;color:#FFD3DC;text-align:left"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9DB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16h.01"></path></svg><span>{{t.fErr}} <a href="mailto:info@internaldevs.com" style="color:#FFD3DC;font-weight:600">info@internaldevs.com</a>.</span></div>
+</sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between">
+<span style="font-size:14px;color:#A3A4BC">{{t.fReq}}</span>
+<button class="send btn-grad" type="submit" disabled="{{isSending}}">{{sendLabel}}</button>
+</div>
+</form>
+</sc-if>
+<sc-if value="{{isOk}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:12px 0;text-align:left">
+<div style="width:52px;height:52px;border-radius:999px;background:#163322;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FE0A9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+<h3 style="margin:0;font-size:26px">{{t.fOkH}}</h3>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#B8B9CC;max-width:460px">{{t.fOkP}}</p>
+<button class="ghost" type="button" onClick="{{resetForm}}">{{t.fAgain}}</button>
+</div>
+</sc-if>
 </div>
 </div>
 <footer class="wrap" style="border-top:1px solid #22243A;padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;font-size:14px;color:#9C9DB6">
-<div style="display:flex;align-items:center;gap:10px"><img src="/icon.svg" alt="" style="width:24px;height:24px"><span>© 2026 InternalDevs · [Ciudad, Estado]</span></div>
+<div style="display:flex;align-items:center;gap:10px"><img src="/_blob/b9fe802f4b93cc7b5a5dd487b6d80309" alt="" style="width:24px;height:24px"><span>© 2026 InternalDevs · [Ciudad, Estado]</span></div>
 <div style="display:flex;flex-wrap:wrap;gap:20px"><a href="#linkedin" style="color:#B8B9CC">LinkedIn</a><a href="#privacidad" style="color:#B8B9CC">{{t.privacy}}</a></div>
 </footer>
 </section>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"lang":{"editor":"enum","options":["es","en"],"default":"es"},"$preview":{"width":1440,"height":5600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"formulario":{"editor":"enum","options":["formulario","enviando","enviado","error"],"default":"formulario"},"lang":{"editor":"enum","options":["es","en"],"default":"es"},"$preview":{"width":1440,"height":6000}}'>
 class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { dark: undefined, lang: undefined, menuOpen: false, form: undefined, tipo: 'mvp' };
+  }
   renderVals() {
     const st = this.state || {};
     const dark = st.dark !== undefined ? st.dark : (this.props.dark ?? false);
     const lang = st.lang || this.props.lang || 'es';
     const menuOpen = !!st.menuOpen;
+    const form = st.form || this.props.formulario || 'formulario';
     const T = {
       es: {
         navLabel: 'Principal', nav1: 'Qué hacemos', nav2: 'Cómo trabajamos', nav3: 'Casos', nav4: 'Preguntas',
@@ -329,7 +385,14 @@ class Component extends DCLogic {
           { q: '¿Trabajan con agencias como subcontratistas?', a: 'Sí. Podemos trabajar bajo tu marca y sin contacto directo con tu cliente, si así lo prefieres.' }
         ],
         finalH2a: '¿Tienes un proyecto en mente?', finalH2b: 'Te damos precio y plazo.',
-        finalSub: '30 minutos, sin costo. Te respondemos en menos de [24 h], y si no podemos ayudarte, te lo decimos.',
+        finalSub: 'Cuéntanos qué necesitas. Te respondemos en menos de [24 h] con una invitación a una llamada de 30 minutos, sin costo. Si no podemos ayudarte, te lo decimos.',
+        fB1: 'Un humano del equipo lee cada mensaje.', fB2: 'Coordinamos la llamada por email, en tu horario.', fB3: 'Usamos tus datos solo para responderte.',
+        fDirect: '¿Prefieres escribir directo?', fName: 'Nombre', fNamePh: 'Tu nombre', fEmailPh: 'tu@empresa.com', fCompany: 'Empresa', fOptional: '(opcional)', fCompanyPh: 'Nombre de tu empresa',
+        fType: 'Tipo de proyecto', tipos: [{ v: 'puntual', label: 'Proyecto puntual' }, { v: 'mvp', label: 'Producto o MVP' }, { v: 'equipo', label: 'Equipo dedicado' }, { v: 'nose', label: 'Todavía no lo sé' }],
+        fMsg: '¿Qué necesitas?', fMsgPh: 'Cuéntanos el proyecto, el plazo que tienes en mente y cualquier detalle que sirva.',
+        fReq: 'Todos los campos son obligatorios salvo Empresa.', fSend: 'Enviar mensaje', fSending: 'Enviando…',
+        fErr: 'No pudimos enviar el mensaje. Vuelve a intentarlo o escríbenos a',
+        fOkH: 'Recibimos tu mensaje.', fOkP: 'Te respondemos en menos de [24 h] desde info@internaldevs.com con una invitación a la llamada. Si no lo ves, revisa la carpeta de spam.', fAgain: 'Enviar otro mensaje',
         finalCta: 'Agendar llamada', privacy: 'Privacidad'
       },
       en: {
@@ -388,7 +451,14 @@ class Component extends DCLogic {
           { q: 'Do you work with agencies as subcontractors?', a: 'Yes. We can work under your brand, with no direct contact with your client if you prefer.' }
         ],
         finalH2a: 'Have a project in mind?', finalH2b: 'We will give you a price and a date.',
-        finalSub: '30 minutes, free. We reply in under [24 h], and if we cannot help, we tell you.',
+        finalSub: 'Tell us what you need. We reply in under [24 h] with an invite to a free 30-minute call. If we cannot help, we tell you.',
+        fB1: 'A person on our team reads every message.', fB2: 'We schedule the call by email, at a time that suits you.', fB3: 'We only use your details to reply to you.',
+        fDirect: 'Prefer to email us directly?', fName: 'Name', fNamePh: 'Your name', fEmailPh: 'you@company.com', fCompany: 'Company', fOptional: '(optional)', fCompanyPh: 'Your company name',
+        fType: 'Project type', tipos: [{ v: 'puntual', label: 'Focused project' }, { v: 'mvp', label: 'Product or MVP' }, { v: 'equipo', label: 'Dedicated team' }, { v: 'nose', label: 'Not sure yet' }],
+        fMsg: 'What do you need?', fMsgPh: 'Tell us about the project, the timeline you have in mind and any details that help.',
+        fReq: 'All fields are required except Company.', fSend: 'Send message', fSending: 'Sending…',
+        fErr: 'We could not send your message. Try again or email us at',
+        fOkH: 'We got your message.', fOkP: 'We will reply in under [24 h] from info@internaldevs.com with an invite to the call. If you do not see it, check your spam folder.', fAgain: 'Send another message',
         finalCta: 'Book a call', privacy: 'Privacy'
       }
     };
@@ -402,7 +472,16 @@ class Component extends DCLogic {
       pickEn: () => this.setState({ lang: 'en' }),
       pickEs: () => this.setState({ lang: 'es' }),
       toggleDark: () => this.setState({ dark: !dark }),
-      toggleMenu: () => this.setState({ menuOpen: !menuOpen })
+      toggleMenu: () => this.setState({ menuOpen: !menuOpen }),
+      tipo: st.tipo || 'mvp',
+      pickTipo: (e) => this.setState({ tipo: e.target.value }),
+      pickS1: () => this.setState({ tipo: 'puntual' }),
+      pickS2: () => this.setState({ tipo: 'mvp' }),
+      pickS3: () => this.setState({ tipo: 'equipo' }),
+      showForm: form !== 'enviado', isOk: form === 'enviado', isSending: form === 'enviando', isError: form === 'error',
+      sendLabel: form === 'enviando' ? (T[lang] || T.es).fSending : (T[lang] || T.es).fSend,
+      submit: (e) => { e.preventDefault(); this.setState({ form: 'enviando' }); setTimeout(() => this.setState({ form: 'enviado' }), 900); },
+      resetForm: () => this.setState({ form: 'formulario' })
     };
   }
 }
