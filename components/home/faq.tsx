@@ -24,7 +24,7 @@ export function Faq() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="flex-none transition-transform duration-200 group-open:rotate-180"
+              className="flex-none transition-transform duration-200 motion-reduce:transition-none group-open:rotate-180"
             >
               <path d="M6 9l6 6 6-6" />
             </svg>

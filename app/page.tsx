@@ -9,11 +9,13 @@ import { Process } from "@/components/home/process"
 import { CaseStudy } from "@/components/home/case-study"
 import { Faq } from "@/components/home/faq"
 import { Closing } from "@/components/home/closing"
+import { Footer } from "@/components/home/footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-bg text-ink">
+    <div className="min-h-screen bg-bg text-ink">
       <Header />
+      <main>
       <Hero />
       <TrustStrip />
       <Problem />
@@ -24,6 +26,8 @@ export default function Home() {
       <CaseStudy />
       <Faq />
       <Closing />
-    </main>
+      </main>
+      <Footer />
+    </div>
   )
 }

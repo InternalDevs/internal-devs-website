@@ -72,3 +72,22 @@ describe("theme-toggle", () => {
     expect(setTheme).toHaveBeenLastCalledWith("light")
   })
 })
+
+describe("landmarks y menú", () => {
+  it("el botón de menú referencia el nav móvil por aria-controls", () => {
+    wrap(<Header />)
+    const burger = screen.getByRole("button", { name: copy.es.menuLabel })
+    fireEvent.click(burger)
+    const id = burger.getAttribute("aria-controls")!
+    expect(document.getElementById(id)?.tagName).toBe("NAV")
+  })
+
+  it("header y footer quedan fuera de main", async () => {
+    const { default: Home } = await import("@/app/page")
+    wrap(<Home />)
+    const main = screen.getByRole("main")
+    expect(main.contains(screen.getByRole("banner"))).toBe(false)
+    const footer = screen.getByRole("contentinfo")
+    expect(main.contains(footer)).toBe(false)
+  })
+})

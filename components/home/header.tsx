@@ -20,9 +20,9 @@ export function Header() {
   return (
     <div className="border-b border-[#1C1E36] bg-[#0A0B1A] text-[#F2F2F7]">
       <header className="wrap flex items-center gap-6 py-[18px]">
-        <a href="#inicio" aria-label="InternalDevs, inicio" className="flex items-center gap-2.5 no-underline" style={{ color: "#F2F2F7" }}>
+        <a href="#inicio" className="flex items-center gap-2.5 no-underline" style={{ color: "#F2F2F7" }}>
           <img src="/icon.svg" alt="" width={36} height={36} className="block size-9" />
-          <span className="font-display text-xl font-bold tracking-[-0.01em]">internal devs</span>
+          <span className="whitespace-nowrap font-display text-xl max-[400px]:sr-only font-bold tracking-[-0.01em]">internal devs</span>
         </a>
         <nav aria-label={copy.navLabel} className="ml-4 hidden flex-1 gap-7 text-[15px] min-[900px]:flex">
           {links.map((l) => (
@@ -41,6 +41,7 @@ export function Header() {
             type="button"
             aria-label={copy.menuLabel}
             aria-expanded={menuOpen}
+            aria-controls="menu-movil"
             onClick={() => setMenuOpen((o) => !o)}
             className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-[#3A3D5C] bg-transparent text-[#F2F2F7] min-[900px]:hidden"
           >
@@ -54,7 +55,7 @@ export function Header() {
         </div>
       </header>
       {menuOpen && (
-        <nav aria-label={copy.navLabel} className="wrap flex flex-col gap-1 pb-5 min-[900px]:hidden">
+        <nav id="menu-movil" aria-label={copy.navLabel} className="wrap flex flex-col gap-1 pb-5 min-[900px]:hidden">
           {links.map((l) => (
             <a
               key={l.href}

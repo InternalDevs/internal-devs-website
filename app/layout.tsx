@@ -22,7 +22,6 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: 'InternalDevs | Software a medida, rápido y a precio cerrado',
   description: copy.es.heroSub,
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/favicon-logo.png', sizes: 'any' },
@@ -39,6 +38,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
+      <head>
+        <noscript><style>{'.scroll-reveal{opacity:1}'}</style></noscript>
+      </head>
       <body className={`${inter.variable} ${manrope.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <LanguageProvider>

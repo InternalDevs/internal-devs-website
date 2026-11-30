@@ -159,10 +159,16 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
-  html {
-    scroll-behavior: smooth;
+  :focus-visible {
+    outline: 2px solid var(--idv-accent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-bg text-ink;
