@@ -13,6 +13,15 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
     const element = ref.current
     if (!element) return
 
+    // Movimiento reducido o sin IntersectionObserver: el contenido se muestra de inmediato.
+    const reduceMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduceMotion || typeof IntersectionObserver === "undefined") {
+      setIsRevealed(true)
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -20,10 +29,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
           observer.unobserve(element)
         }
       },
-      {
-        threshold,
-        rootMargin,
-      }
+      { threshold, rootMargin }
     )
 
     observer.observe(element)

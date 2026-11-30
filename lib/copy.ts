@@ -1,0 +1,128 @@
+// Diccionario ES/EN de la home. Fuente: docs/design/home-final.html (renderVals > T).
+// Los marcadores entre corchetes ([24 h], [Confirmar ...]) los resuelve el dueño antes de publicar.
+
+export type Language = "es" | "en"
+
+const es = {
+  navLabel: 'Principal', nav1: 'Qué hacemos', nav2: 'Cómo trabajamos', nav3: 'Casos', nav4: 'Preguntas',
+  langLabel: 'Idioma', themeLabel: 'Cambiar entre modo claro y oscuro', menuLabel: 'Abrir menú',
+  cta: 'Cuéntanos tu proyecto',
+  heroTag: 'Equipo senior · Precio cerrado',
+  heroH1a: 'Tu software listo en semanas, no en meses.', heroH1b: 'A precio cerrado.',
+  heroSub: 'Un equipo senior que trabaja con herramientas de IA propias. Te damos precio y fecha antes de empezar, y tus datos nunca salen de tu proyecto.',
+  heroCta2: 'Ver cómo trabajamos', heroMicro: 'Primera llamada sin costo ni compromiso',
+  hvAlt: 'Ejemplo de seguimiento de un proyecto: semana 3 de 6, a tiempo, con precio cerrado y fecha de entrega',
+  hvTag: 'Tu proyecto', hvTitle: 'Plataforma de pedidos', hvStatus: 'A tiempo', hvWeek: 'Semana 3 de 6',
+  hvS1: 'Alcance y diseño aprobados', hvS1d: 'Semana 1', hvS2: 'Primera versión en tus manos', hvS2d: 'Semana 2',
+  hvS3: 'Integraciones y pagos', hvS3d: 'En curso · demo esta semana', hvS4: 'Lanzamiento', hvS4d: 'Pactado desde el inicio',
+  hvPrice: 'Precio total', hvPriceVal: 'Cerrado', hvDate: 'Entrega', hvDateVal: 'Comprometida',
+  hvChip1: 'Tus datos protegidos', hvChip2: 'Avances cada semana',
+  trustLabel: 'Confianza', stat1: '+10 años', stat1b: 'de experiencia en desarrollo', stat2: 'Desde 2022', stat2b: 'como InternalDevs',
+  trustBy: 'Confían en nosotros', trustText: 'Desarrollamos y mantenemos su plataforma de ventas en 5 países de Latinoamérica.',
+  probTag: 'El problema', probH2: 'Los proyectos de software suelen tardar más y costar más de lo previsto.', probSub: 'No es mala suerte: es el modelo de cobro por hora.',
+  p1h: 'Presupuestos que se estiran', p1p: 'Cuando se cobra por hora, cada demora la absorbe el cliente.',
+  p2h: 'Meses hasta ver algo', p2p: 'Mientras el proyecto avanza lento, la oportunidad de negocio se enfría.',
+  p3h: 'Clientes que piden más de lo que puedes ofrecer', p3p: 'Con un equipo técnico detrás, respondes que sí y lo entregas con tu marca, sin ampliar tu estructura.',
+  svcTag: 'Qué hacemos', svcH2: 'Tres formas de trabajar, según el tamaño de tu proyecto',
+  s1tag: 'Para empezar', s1h: 'Proyecto puntual', s1p: 'Sitios, landings, integraciones y automatizaciones. Ideal para agencias que incorporan desarrollo a su oferta.', s1meta: 'Conoces el precio total antes de empezar.', s1cta: 'Cotizar este proyecto',
+  s2tag: 'Para crecer', s2h: 'Producto o MVP', s2p: 'Plataformas, apps y paneles con datos y automatizaciones, de la idea a producción.', s2meta: 'Avanzamos por etapas y ves resultados cada semana.', s2cta: 'Cotizar mi producto',
+  s3tag: 'Para escalar', s3h: 'Equipo dedicado', s3p: 'Un equipo senior que se suma a tu empresa por mes, con tus procesos y tus herramientas.', s3meta: 'Un equipo estable que conoce tu negocio.', s3cta: 'Armar mi equipo',
+  whyTag: 'Por qué somos más rápidos', whyH2: 'Automatizamos lo repetitivo. Las personas deciden y revisan.',
+  w1h: 'Equipo senior', w1p: 'Más de 10 años en el mercado y revisión de cada línea.',
+  w2h: 'Herramientas propias', w2p: 'Un método interno que acelera cada etapa, sin exponer tu código ni tus datos.',
+  w3h: 'Experiencia multiplataforma', w3p: 'Nos integramos a tu stack actual, sin migraciones ni cambios de tecnología innecesarios.',
+  w4h: 'Calidad revisada', w4p: 'Tests y revisión humana en cada entrega, antes de que llegue a producción.',
+  dataTag: 'Tus datos, bajo control', dataH2: 'Tu información no sale de tu proyecto', dataSub: 'Usamos IA para trabajar más rápido, con reglas claras sobre qué ve y qué no.',
+  dataCardH: 'Acuerdo de datos', dataCardSub: 'Incluido en cada proyecto',
+  dataItems: ['Confidencialidad firmada antes de ver nada', 'Trabajamos en tus repositorios, con los permisos que tú definas', 'Tu código y tus datos no entrenan ninguna IA', 'El código y la propiedad intelectual son tuyos', 'Al terminar, devolvemos los accesos y borramos las copias'],
+  procTag: 'Cómo trabajamos', procH2: 'Precio y fecha de entrega definidos antes de comenzar',
+  steps: [
+    { n: '1', h: 'Llamada de 30 min, sin costo', p: 'Entendemos qué necesitas y en qué plazo. Si no somos la opción indicada, te lo decimos.' },
+    { n: '2', h: 'Propuesta cerrada', p: 'Alcance, precio y fecha de entrega por escrito.' },
+    { n: '3', h: 'Construcción', p: 'Entregas semanales que puedes revisar y probar.' },
+    { n: '4', h: 'Entrega y soporte', p: 'El código es tuyo. Te acompañamos en las siguientes etapas.' }
+  ],
+  propTag: 'Propuesta', propH: 'Tu proyecto', propOk: 'Aprobada', propPrice: 'Precio total', propPriceVal: 'Cerrado', propPriceSub: 'Cerrado, sin sorpresas',
+  propDate: 'Entrega', propDateVal: 'Fija', propDateSub: 'Comprometida por escrito', propProgress: 'Avance semanal',
+  wk1: 'Sem. 1', wk2: 'Sem. 2', wk3: 'Sem. 3', wk4: 'Entrega',
+  caseTag: 'Casos', caseH2: 'Lo que ya construimos', caseImg: 'Panel de catálogo de la plataforma de Club Envíos (difuminado)',
+  caseH3: 'La plataforma que vende por las marcas en los marketplaces de Latinoamérica',
+  caseP: 'Construimos y mantenemos el sistema que maneja cada venta de punta a punta: publicaciones, bodega en Miami, envío internacional, posventa y contabilidad.',
+  caseDoH: 'Qué hacemos con ellos', caseDo1: 'Diseño y desarrollo de nuevas funciones', caseDo2: 'Integraciones con marketplaces y pagos', caseDo3: 'Soporte y mejoras continuas',
+  caseStat1: 'países en producción', caseStat2: 'entregas a producción', caseStat2Val: 'Semanal',
+  faqTag: 'Preguntas frecuentes', faqH2: 'Antes de escribirnos',
+  faqs: [
+    { q: '¿Usan IA con mi código? ¿Es seguro?', a: 'Sí, usamos herramientas de IA para acelerar el trabajo, siempre bajo confidencialidad firmada y sin que tu código o tus datos se usen para entrenar modelos. [Confirmar herramientas y condiciones antes de publicar.]' },
+    { q: '¿Cómo pueden cobrar precio cerrado?', a: 'Definimos el alcance contigo antes de empezar. Nuestro método nos permite estimar con precisión, así que el riesgo de demora es nuestro, no tuyo.' },
+    { q: '¿Qué pasa si el proyecto cambia en el camino?', a: 'Lo conversamos, actualizamos la propuesta por escrito con el nuevo alcance, precio y fecha, y seguimos solo con tu aprobación.' },
+    { q: '¿En qué horario trabajan?', a: 'Trabajamos en horario compatible con Estados Unidos y Latinoamérica. [Confirmar zona horaria.]' },
+    { q: '¿Trabajan con agencias como subcontratistas?', a: 'Sí. Podemos trabajar bajo tu marca y sin contacto directo con tu cliente, si así lo prefieres.' }
+  ],
+  finalH2a: '¿Tienes un proyecto en mente?', finalH2b: 'Te damos precio y plazo.',
+  finalSub: '30 minutos, sin costo. Te respondemos en menos de [24 h], y si no podemos ayudarte, te lo decimos.',
+  finalCta: 'Agendar llamada', privacy: 'Privacidad'
+}
+
+export type Copy = typeof es
+
+const en = {
+  navLabel: 'Main', nav1: 'What we do', nav2: 'How we work', nav3: 'Work', nav4: 'FAQ',
+  langLabel: 'Language', themeLabel: 'Switch between light and dark mode', menuLabel: 'Open menu',
+  cta: 'Tell us about your project',
+  heroTag: 'Senior team · Fixed price',
+  heroH1a: 'Your software ready in weeks, not months.', heroH1b: 'At a fixed price.',
+  heroSub: 'A senior team working with our own AI tools. You get a price and a date before we start, and your data never leaves your project.',
+  heroCta2: 'See how we work', heroMicro: 'First call free, no commitment',
+  hvAlt: 'Example of project tracking: week 3 of 6, on time, with a fixed price and delivery date',
+  hvTag: 'Your project', hvTitle: 'Ordering platform', hvStatus: 'On time', hvWeek: 'Week 3 of 6',
+  hvS1: 'Scope and design approved', hvS1d: 'Week 1', hvS2: 'First version in your hands', hvS2d: 'Week 2',
+  hvS3: 'Integrations and payments', hvS3d: 'In progress · demo this week', hvS4: 'Launch', hvS4d: 'Agreed from day one',
+  hvPrice: 'Total price', hvPriceVal: 'Fixed', hvDate: 'Delivery', hvDateVal: 'Committed',
+  hvChip1: 'Your data protected', hvChip2: 'Progress every week',
+  trustLabel: 'Trust', stat1: '10+ years', stat1b: 'of software experience', stat2: 'Since 2022', stat2b: 'as InternalDevs',
+  trustBy: 'Trusted by', trustText: 'We build and maintain their sales platform across 5 Latin American countries.',
+  probTag: 'The problem', probH2: 'Software projects usually take longer and cost more than planned.', probSub: 'It is not bad luck: it is the hourly billing model.',
+  p1h: 'Budgets that keep growing', p1p: 'With hourly billing, every delay lands on the client.',
+  p2h: 'Months before you see anything', p2p: 'While the project crawls, the business opportunity cools down.',
+  p3h: 'Clients asking for more than you can offer', p3p: 'With a technical team behind you, you say yes and deliver under your brand, without growing your headcount.',
+  svcTag: 'What we do', svcH2: 'Three ways to work, based on the size of your project',
+  s1tag: 'To get started', s1h: 'Focused project', s1p: 'Websites, landing pages, integrations and automations. Ideal for agencies adding development to their offer.', s1meta: 'You know the total price before we start.', s1cta: 'Quote this project',
+  s2tag: 'To grow', s2h: 'Product or MVP', s2p: 'Platforms, apps and dashboards with data and automation, from idea to production.', s2meta: 'We work in phases and you see results every week.', s2cta: 'Quote my product',
+  s3tag: 'To scale', s3h: 'Dedicated team', s3p: 'A senior team that joins your company monthly, with your processes and your tools.', s3meta: 'A stable team that knows your business.', s3cta: 'Build my team',
+  whyTag: 'Why we are faster', whyH2: 'We automate the repetitive work. People decide and review.',
+  w1h: 'Senior team', w1p: '10+ years in the market and every line reviewed.',
+  w2h: 'Our own tools', w2p: 'An in-house method that speeds up every stage without exposing your code or data.',
+  w3h: 'Cross-platform experience', w3p: 'We plug into your current stack, with no unnecessary migrations or technology changes.',
+  w4h: 'Reviewed quality', w4p: 'Tests and human review on every delivery, before it reaches production.',
+  dataTag: 'Your data, under control', dataH2: 'Your information never leaves your project', dataSub: 'We use AI to work faster, with clear rules on what it sees and what it does not.',
+  dataCardH: 'Data agreement', dataCardSub: 'Included in every project',
+  dataItems: ['NDA signed before we see anything', 'We work in your repositories, with the permissions you set', 'Your code and data never train any AI', 'You own the code and the intellectual property', 'When we finish, we return access and delete copies'],
+  procTag: 'How we work', procH2: 'Price and delivery date set before we start',
+  steps: [
+    { n: '1', h: 'Free 30-minute call', p: 'We learn what you need and when. If we are not the right fit, we tell you.' },
+    { n: '2', h: 'Fixed proposal', p: 'Scope, price and delivery date in writing.' },
+    { n: '3', h: 'Build', p: 'Weekly deliveries you can review and test.' },
+    { n: '4', h: 'Delivery and support', p: 'The code is yours. We stay with you for what comes next.' }
+  ],
+  propTag: 'Proposal', propH: 'Your project', propOk: 'Approved', propPrice: 'Total price', propPriceVal: 'Fixed', propPriceSub: 'Fixed, no surprises',
+  propDate: 'Delivery', propDateVal: 'Fixed', propDateSub: 'Committed in writing', propProgress: 'Weekly progress',
+  wk1: 'Wk 1', wk2: 'Wk 2', wk3: 'Wk 3', wk4: 'Delivery',
+  caseTag: 'Work', caseH2: 'What we have built', caseImg: 'Catalog dashboard of the Club Envíos platform (blurred)',
+  caseH3: 'The platform that sells for brands on Latin American marketplaces',
+  caseP: 'We build and maintain the system that runs every sale end to end: listings, Miami warehouse, international shipping, after-sales and accounting.',
+  caseDoH: 'What we do with them', caseDo1: 'Design and development of new features', caseDo2: 'Marketplace and payment integrations', caseDo3: 'Ongoing support and improvements',
+  caseStat1: 'countries in production', caseStat2: 'releases to production', caseStat2Val: 'Weekly',
+  faqTag: 'FAQ', faqH2: 'Before you reach out',
+  faqs: [
+    { q: 'Do you use AI on my code? Is it safe?', a: 'Yes, we use AI tools to speed up the work, always under a signed NDA and without your code or data being used to train models. [Confirm tools and terms before publishing.]' },
+    { q: 'How can you offer a fixed price?', a: 'We define the scope with you before we start. Our method lets us estimate accurately, so the risk of delay is ours, not yours.' },
+    { q: 'What if the project changes along the way?', a: 'We talk it through, update the proposal in writing with the new scope, price and date, and continue only with your approval.' },
+    { q: 'What hours do you work?', a: 'We work hours compatible with the US and Latin America. [Confirm time zone.]' },
+    { q: 'Do you work with agencies as subcontractors?', a: 'Yes. We can work under your brand, with no direct contact with your client if you prefer.' }
+  ],
+  finalH2a: 'Have a project in mind?', finalH2b: 'We will give you a price and a date.',
+  finalSub: '30 minutes, free. We reply in under [24 h], and if we cannot help, we tell you.',
+  finalCta: 'Book a call', privacy: 'Privacy'
+} satisfies Copy
+
+export const copy: Record<Language, Copy> = { es, en }
