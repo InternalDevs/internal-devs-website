@@ -1,5 +1,6 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 export function Problem() {
@@ -10,7 +11,8 @@ export function Problem() {
     { h: copy.p3h, p: copy.p3p },
   ]
   return (
-    <section aria-label={copy.probTag} className="wrap flex flex-col gap-9 pt-[clamp(72px,9vw,112px)]">
+    <section aria-label={copy.probTag} className="pt-[clamp(72px,9vw,112px)]">
+      <ScrollReveal className="wrap flex flex-col gap-9">
       <div className="flex max-w-[820px] flex-col gap-3">
         <span className="eyebrow">{copy.probTag}</span>
         <h2>{copy.probH2}</h2>
@@ -24,6 +26,7 @@ export function Problem() {
           </div>
         ))}
       </div>
+      </ScrollReveal>
     </section>
   )
 }

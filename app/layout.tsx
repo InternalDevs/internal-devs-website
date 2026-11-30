@@ -3,6 +3,7 @@ import { Inter, Manrope } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/lib/i18n'
+import { copy } from '@/lib/copy'
 import './globals.css'
 
 const inter = Inter({
@@ -19,8 +20,8 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'InternalDevs | AI Automation & Data Intelligence for Enterprises',
-  description: 'We design and implement AI systems that analyze business data and automate critical processes. Transform your data into intelligent systems.',
+  title: 'InternalDevs | Software a medida, rápido y a precio cerrado',
+  description: copy.es.heroSub,
   generator: 'v0.app',
   icons: {
     icon: [

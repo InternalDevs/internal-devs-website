@@ -1,12 +1,14 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 export function CaseStudy() {
   const { copy } = useLanguage()
   const dos = [copy.caseDo1, copy.caseDo2, copy.caseDo3]
   return (
-    <section id="casos" className="wrap flex flex-col gap-7 pt-[clamp(72px,9vw,112px)]">
+    <section id="casos" className="pt-[clamp(72px,9vw,112px)]">
+      <ScrollReveal className="wrap flex flex-col gap-7">
       <div className="flex flex-col gap-3">
         <span className="eyebrow">{copy.caseTag}</span>
         <h2>{copy.caseH2}</h2>
@@ -53,6 +55,7 @@ export function CaseStudy() {
           </div>
         </div>
       </div>
+      </ScrollReveal>
     </section>
   )
 }

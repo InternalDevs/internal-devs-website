@@ -1,5 +1,6 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 import { CALENDLY_URL, CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/site"
 
@@ -7,7 +8,7 @@ export function Closing() {
   const { copy } = useLanguage()
   return (
     <section id="contacto" className="mt-[clamp(72px,9vw,112px)] bg-[#0A0B1A] text-[#F2F2F7]">
-      <div className="wrap flex flex-col items-center gap-5 py-[clamp(64px,9vw,104px)] text-center">
+      <ScrollReveal className="wrap flex flex-col items-center gap-5 py-[clamp(64px,9vw,104px)] text-center">
         <h2 className="max-w-[820px]">
           {copy.finalH2a} <span className="grad">{copy.finalH2b}</span>
         </h2>
@@ -29,7 +30,7 @@ export function Closing() {
             {CONTACT_EMAIL}
           </a>
         </div>
-      </div>
+      </ScrollReveal>
       <footer className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#22243A] py-7 text-sm" style={{ color: "#9C9DB6" }}>
         <div className="flex items-center gap-2.5">
           <img src="/icon.svg" alt="" width={24} height={24} className="size-6" />

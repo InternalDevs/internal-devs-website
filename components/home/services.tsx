@@ -1,5 +1,6 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 export function Services() {
@@ -11,7 +12,7 @@ export function Services() {
   ]
   return (
     <section id="servicios" className="mt-[clamp(72px,9vw,112px)] bg-alt py-[clamp(64px,8vw,96px)]">
-      <div className="wrap flex flex-col gap-9">
+      <ScrollReveal className="wrap flex flex-col gap-9">
         <div className="flex max-w-[720px] flex-col gap-3">
           <span className="eyebrow">{copy.svcTag}</span>
           <h2>{copy.svcH2}</h2>
@@ -30,7 +31,7 @@ export function Services() {
             </div>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

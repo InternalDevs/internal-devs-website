@@ -1,6 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 const icons: ReactNode[] = [
@@ -26,7 +27,8 @@ export function Why() {
     { h: copy.w4h, p: copy.w4p },
   ]
   return (
-    <section aria-label={copy.whyTag} className="wrap flex flex-col gap-9 pt-[clamp(72px,9vw,112px)]">
+    <section aria-label={copy.whyTag} className="pt-[clamp(72px,9vw,112px)]">
+      <ScrollReveal className="wrap flex flex-col gap-9">
       <div className="flex max-w-[760px] flex-col gap-3">
         <span className="eyebrow">{copy.whyTag}</span>
         <h2>{copy.whyH2}</h2>
@@ -44,6 +46,7 @@ export function Why() {
           </div>
         ))}
       </div>
+      </ScrollReveal>
     </section>
   )
 }

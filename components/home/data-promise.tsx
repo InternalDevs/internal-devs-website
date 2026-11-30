@@ -1,11 +1,13 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 export function DataPromise() {
   const { copy } = useLanguage()
   return (
-    <section aria-label={copy.dataTag} className="wrap pt-[clamp(72px,9vw,112px)]">
+    <section aria-label={copy.dataTag} className="pt-[clamp(72px,9vw,112px)]">
+      <ScrollReveal className="wrap">
       <div className="flex flex-wrap items-center gap-10 rounded-3xl bg-soft p-[clamp(28px,5vw,56px)]">
         <div className="flex flex-[1_1_320px] flex-col gap-4">
           <span className="eyebrow">{copy.dataTag}</span>
@@ -42,6 +44,7 @@ export function DataPromise() {
           </ul>
         </div>
       </div>
+      </ScrollReveal>
     </section>
   )
 }

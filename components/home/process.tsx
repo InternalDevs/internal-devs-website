@@ -1,5 +1,6 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 export function Process() {
@@ -7,7 +8,7 @@ export function Process() {
   const weeks = [copy.wk1, copy.wk2, copy.wk3, copy.wk4]
   return (
     <section id="proceso" className="mt-[clamp(72px,9vw,112px)] bg-alt py-[clamp(64px,8vw,96px)]">
-      <div className="wrap flex flex-wrap items-center gap-12">
+      <ScrollReveal className="wrap flex flex-wrap items-center gap-12">
         <div className="flex flex-[1_1_340px] flex-col gap-7">
           <div className="flex flex-col gap-3">
             <span className="eyebrow">{copy.procTag}</span>
@@ -63,7 +64,7 @@ export function Process() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

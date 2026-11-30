@@ -1,11 +1,13 @@
 "use client"
 
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
 
 export function Faq() {
   const { copy } = useLanguage()
   return (
-    <section id="faq" className="wrap flex max-w-[880px] flex-col gap-4 pt-[clamp(72px,9vw,112px)]">
+    <section id="faq" className="pt-[clamp(72px,9vw,112px)]">
+      <ScrollReveal className="wrap flex max-w-[880px] flex-col gap-4">
       <span className="eyebrow">{copy.faqTag}</span>
       <h2 className="mb-3">{copy.faqH2}</h2>
       {copy.faqs.map((f) => (
@@ -30,6 +32,7 @@ export function Faq() {
           <p className="mb-0 mt-3 leading-[1.6] text-muted">{f.a}</p>
         </details>
       ))}
+      </ScrollReveal>
     </section>
   )
 }
