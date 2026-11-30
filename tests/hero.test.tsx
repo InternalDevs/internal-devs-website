@@ -20,7 +20,7 @@ describe("hero", () => {
     expect(h1.textContent).toContain(t.heroH1a)
     expect(h1.textContent).toContain(t.heroH1b)
     expect(screen.getByText(t.heroSub)).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: t.cta })).toHaveAttribute("href", "https://calendly.com/carlosid/30min")
+    expect(screen.getByRole("link", { name: t.cta })).toHaveAttribute("href", "#contacto")
     expect(screen.getByRole("link", { name: t.heroCta2 })).toHaveAttribute("href", "#proceso")
     const panel = screen.getByRole("img", { name: t.hvAlt })
     for (const s of [t.hvS1, t.hvS2, t.hvS3, t.hvS4]) expect(panel).toHaveTextContent(s)

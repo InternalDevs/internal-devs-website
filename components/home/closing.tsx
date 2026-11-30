@@ -2,7 +2,7 @@
 
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
-import { CALENDLY_URL, CONTACT_EMAIL } from "@/lib/site"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 export function Closing() {
   const { copy } = useLanguage()
@@ -14,14 +14,6 @@ export function Closing() {
         </h2>
         <p className="m-0 max-w-[620px] text-lg" style={{ color: "#B8B9CC" }}>{copy.finalSub}</p>
         <div className="flex flex-wrap justify-center gap-3">
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-grad cta-lift rounded-full px-7 py-4 font-bold no-underline"
-          >
-            {copy.finalCta}
-          </a>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="rounded-full border border-[#3A3D5C] px-[27px] py-[15px] font-semibold no-underline"

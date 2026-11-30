@@ -2,13 +2,15 @@
 
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { useLanguage } from "@/lib/i18n"
+import { useContactType, type ProjectType } from "@/lib/contact-context"
 
 export function Services() {
   const { copy } = useLanguage()
-  const cards = [
-    { tag: copy.s1tag, h: copy.s1h, p: copy.s1p, meta: copy.s1meta, cta: copy.s1cta, featured: false },
-    { tag: copy.s2tag, h: copy.s2h, p: copy.s2p, meta: copy.s2meta, cta: copy.s2cta, featured: true },
-    { tag: copy.s3tag, h: copy.s3h, p: copy.s3p, meta: copy.s3meta, cta: copy.s3cta, featured: false },
+  const { setTipo } = useContactType()
+  const cards: { tag: string; h: string; p: string; meta: string; cta: string; featured: boolean; tipo: ProjectType }[] = [
+    { tag: copy.s1tag, h: copy.s1h, p: copy.s1p, meta: copy.s1meta, cta: copy.s1cta, featured: false, tipo: "puntual" },
+    { tag: copy.s2tag, h: copy.s2h, p: copy.s2p, meta: copy.s2meta, cta: copy.s2cta, featured: true, tipo: "mvp" },
+    { tag: copy.s3tag, h: copy.s3h, p: copy.s3p, meta: copy.s3meta, cta: copy.s3cta, featured: false, tipo: "equipo" },
   ]
   return (
     <section id="servicios" className="mt-[clamp(72px,9vw,112px)] bg-alt py-[clamp(64px,8vw,96px)]">
@@ -27,7 +29,7 @@ export function Services() {
               <h3 className="m-0 text-[22px]">{c.h}</h3>
               <p className="m-0 flex-1 text-[15px] leading-[1.55] text-muted">{c.p}</p>
               <p className="m-0 text-sm font-semibold">{c.meta}</p>
-              <a href="#contacto" className="font-semibold">{c.cta} →</a>
+              <a href="#contacto" onClick={() => setTipo(c.tipo)} className="font-semibold">{c.cta} →</a>
             </div>
           ))}
         </div>

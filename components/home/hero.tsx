@@ -1,7 +1,6 @@
 "use client"
 
 import { useLanguage } from "@/lib/i18n"
-import { CALENDLY_URL } from "@/lib/site"
 import { HeroPanel } from "./hero-panel"
 
 export function Hero() {
@@ -16,7 +15,7 @@ export function Hero() {
           </h1>
           <p className="m-0 max-w-[560px] text-[clamp(17px,2vw,19px)] leading-[1.55]" style={{ color: "#B8B9CC" }}>{copy.heroSub}</p>
           <div className="flex flex-wrap gap-3">
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="cta-lift rounded-full px-[26px] py-4 font-semibold no-underline" style={{ background: "#F2F2F7", color: "#0A0B1A" }}>
+            <a href="#contacto" className="cta-lift rounded-full px-[26px] py-4 font-semibold no-underline" style={{ background: "#F2F2F7", color: "#0A0B1A" }}>
               {copy.cta}
             </a>
             <a href="#proceso" className="rounded-full border border-[#3A3D5C] px-[25px] py-[15px] font-semibold no-underline" style={{ color: "#F2F2F7" }}>

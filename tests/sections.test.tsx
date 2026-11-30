@@ -1,8 +1,15 @@
 import { describe, it, expect, afterEach } from "vitest"
-import { render, screen, cleanup, within } from "@testing-library/react"
+import { render, screen, cleanup, within, fireEvent } from "@testing-library/react"
 import { copy } from "@/lib/copy"
 import { LanguageProvider } from "@/lib/i18n"
 import Home from "@/app/page"
+import { Services } from "@/components/home/services"
+import { ContactProvider, useContactType } from "@/lib/contact-context"
+
+function TipoActual() {
+  const { tipo } = useContactType()
+  return <span data-testid="tipo">{tipo}</span>
+}
 
 function renderHome(lang: "es" | "en") {
   localStorage.setItem("language", lang)
@@ -63,15 +70,32 @@ describe.each(["es", "en"] as const)("secciones de contenido (%s)", (lang) => {
     })
   })
 
-  it("cierre: CTA a Calendly y mailto:info@internaldevs.com", () => {
-    renderHome(lang)
-    const cta = screen.getAllByRole("link", { name: t.finalCta })[0]
-    expect(cta).toHaveAttribute("href", "https://calendly.com/carlosid/30min")
-    expect(cta).toHaveAttribute("target", "_blank")
-    expect(cta).toHaveAttribute("rel", "noopener noreferrer")
+  it("cierre: sin Calendly en toda la página, con mailto:info@internaldevs.com", () => {
+    const { container } = renderHome(lang)
+    expect(container.querySelector('a[href*="calendly"]')).toBeNull()
+    expect(container.textContent).not.toContain("calendly")
     expect(screen.getByRole("link", { name: "info@internaldevs.com" })).toHaveAttribute("href", "mailto:info@internaldevs.com")
     expect(screen.getByRole("link", { name: "LinkedIn" })).toBeInTheDocument()
     expect(screen.queryByText(t.privacy)).toBeNull()
+  })
+
+  it("los links Cotizar de las tarjetas llevan a #contacto y eligen el tipo de proyecto", () => {
+    localStorage.setItem("language", lang)
+    render(
+      <LanguageProvider>
+        <ContactProvider>
+          <Services />
+          <TipoActual />
+        </ContactProvider>
+      </LanguageProvider>
+    )
+    expect(screen.getByTestId("tipo")).toHaveTextContent("mvp")
+    ;([[t.s1cta, "puntual"], [t.s3cta, "equipo"], [t.s2cta, "mvp"]] as const).forEach(([label, tipo]) => {
+      const link = screen.getByRole("link", { name: `${label} →` })
+      expect(link).toHaveAttribute("href", "#contacto")
+      fireEvent.click(link)
+      expect(screen.getByTestId("tipo")).toHaveTextContent(tipo)
+    })
   })
 
   it("ningún texto visible contiene {{", () => {
