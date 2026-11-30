@@ -34,13 +34,17 @@ La llamada sigue existiendo, así que el paso 1 del proceso ("Llamada de 30 min,
 
 ## Decisiones de implementación
 
-- El sitio es estático (`output: export`), así que el envío lo hace el navegador contra **Web3Forms**:
-  `POST https://api.web3forms.com/submit` con JSON `{ access_key, subject, from_name, name, email,
-  empresa, tipo, message, botcheck }`; éxito = respuesta `ok` con `{"success": true}`. La clave es
-  pública por diseño y vive en `lib/site.ts` como `WEB3FORMS_ACCESS_KEY`.
-- Antispam: campo trampa `botcheck` oculto. Si llega con valor, no se envía nada y se muestra el estado
-  "enviado" igual.
-- Sin la clave cargada (cadena vacía), enviar muestra el estado de error. Es un bloqueante antes de mergear.
+- El sitio es estático (`output: export`), así que el envío lo hace el navegador contra **Formspree**, el
+  servicio de formularios más usado en sitios estáticos (elegido por Carlos el 2026-11-30, en lugar de
+  Web3Forms). Se usa la librería oficial `@formspree/react` (`useForm`), que maneja el envío y los estados.
+  Formspree usa el campo `email` como dirección de respuesta, así que se puede contestar directo desde el mail.
+- El ID del formulario de Formspree es público por diseño y vive en `lib/site.ts` como `FORMSPREE_FORM_ID`.
+- Antispam: campo trampa `_gotcha` oculto (Formspree descarta el envío si llega con valor). Asunto fijo con
+  el campo oculto `_subject`.
+- `useForm` tira un error si el ID está vacío. Sin el ID cargado, la página se renderiza igual, y al
+  enviar se muestra el estado de error sin llamar a la red. Cargar el ID es un bloqueante antes de mergear.
+- `@formspree/react` trae `@stripe/*` como dependencia, pero solo importa la variante `pure`, que no
+  carga scripts de Stripe. Se verifica en el build que no haya pedidos a js.stripe.com.
 - El tipo elegido desde las tarjetas viaja por un contexto chico (`ContactProvider`) montado en `app/page.tsx`.
 
 ## No objetivos
@@ -50,4 +54,5 @@ La llamada sigue existiendo, así que el paso 1 del proceso ("Llamada de 30 min,
 
 ## Pendiente de Carlos
 
-- Clave de Web3Forms, generada en web3forms.com con info@internaldevs.com.
+- Crear la cuenta de Formspree con info@internaldevs.com, crear el formulario y pasar su ID (los 8
+  caracteres del final de `https://formspree.io/f/XXXXXXXX`).
