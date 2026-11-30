@@ -397,28 +397,38 @@
 }
 
 /* ===== Rediseño de la home: utilidades y animaciones ===== */
-.wrap { max-width: 1200px; margin: 0 auto; padding-left: clamp(20px, 5vw, 64px); padding-right: clamp(20px, 5vw, 64px); box-sizing: border-box; }
-.grad { background: linear-gradient(90deg, #4FACFE, #7C6DFB 50%, #C56CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.btn-grad { background: linear-gradient(90deg, #4FACFE, #7C6DFB 55%, #C56CF0); color: #0A0B1A !important; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--idv-accent); }
-.lift { transition: transform .2s ease, box-shadow .2s ease; }
-.lift:hover { transform: translateY(-4px); box-shadow: var(--idv-shadow); }
-
 @keyframes hvIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes hvBar { from { width: 0; } to { width: 60%; } }
 @keyframes hvPulse { 0% { box-shadow: 0 0 0 0 rgba(124,109,251,.6); } 70% { box-shadow: 0 0 0 10px rgba(124,109,251,0); } 100% { box-shadow: 0 0 0 0 rgba(124,109,251,0); } }
 @keyframes hvFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.hv-card { animation: hvIn .7s ease-out both; }
-.hv-bar { animation: hvBar 1.4s .4s cubic-bezier(.2,.7,.2,1) both; }
-.hv-step { animation: hvIn .5s ease-out both; }
-.hv-pulse { animation: hvPulse 2s 1.8s infinite; }
-.hv-float { animation: hvFloat 5s ease-in-out infinite; }
-.hv-float2 { animation-duration: 6s; animation-delay: -2s; }
+@layer components {
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: clamp(20px, 5vw, 64px); padding-right: clamp(20px, 5vw, 64px); box-sizing: border-box; }
+  .grad { background: linear-gradient(90deg, #4FACFE, #7C6DFB 50%, #C56CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .btn-grad { background: linear-gradient(90deg, #4FACFE, #7C6DFB 55%, #C56CF0); color: #0A0B1A !important; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--idv-accent); }
+  .lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .lift:hover { transform: translateY(-4px); box-shadow: var(--idv-shadow); }
 
-@media (prefers-reduced-motion: reduce) {
-  .hv-card, .hv-bar, .hv-step, .hv-pulse, .hv-float { animation: none !important; }
-  .lift { transition: none; }
-  .lift:hover { transform: none; }
+  .hv-card { animation: hvIn .7s ease-out both; }
+  .hv-bar { animation: hvBar 1.4s .4s cubic-bezier(.2,.7,.2,1) both; }
+  .hv-step { animation: hvIn .5s ease-out both; }
+  .hv-pulse { animation: hvPulse 2s 1.8s infinite; }
+  .hv-float { animation: hvFloat 5s ease-in-out infinite; }
+  .hv-float2 { animation-duration: 6s; animation-delay: -2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hv-card, .hv-bar, .hv-step, .hv-pulse, .hv-float { animation: none !important; }
+    .lift { transition: none; }
+    .lift:hover { transform: none; }
+  }
+  .seg button { min-width: 44px; min-height: 40px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: #B8B9CC; }
+  .seg button[aria-pressed="true"] { background: #F2F2F7; color: #0A0B1A; }
+  .cta-lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .cta-lift:hover { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-lift { transition: none; }
+    .cta-lift:hover { transform: none; }
+  }
 }
 
 /* ===== Rediseño: tipografía, enlaces, segmento de idioma y CTA ===== */
@@ -428,12 +438,4 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
   h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.04; font-weight: 800; margin: 0; }
   h2 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.15; font-weight: 800; margin: 0; }
-}
-.seg button { min-width: 44px; min-height: 40px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: #B8B9CC; }
-.seg button[aria-pressed="true"] { background: #F2F2F7; color: #0A0B1A; }
-.cta-lift { transition: transform .2s ease, box-shadow .2s ease; }
-.cta-lift:hover { transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) {
-  .cta-lift { transition: none; }
-  .cta-lift:hover { transform: none; }
 }
