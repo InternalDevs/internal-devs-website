@@ -147,3 +147,44 @@ it("sin ID de Formspree no llama a useForm, renderiza, y enviar muestra el error
   expect(screen.getByRole("alert")).toHaveTextContent(copy.es.fErr)
   expect(fs.handleSubmit).not.toHaveBeenCalled()
 })
+
+it("al enviar con éxito el foco pasa al título de confirmación", () => {
+  const { rerender } = renderForm("es")
+  fs.state = { ...fs.state, succeeded: true }
+  rerender(
+    <LanguageProvider>
+      <ContactProvider>
+        <LangButtons />
+        <PickEquipo />
+        <ContactForm formId="abcd1234" />
+      </ContactProvider>
+    </LanguageProvider>
+  )
+  expect(document.activeElement).toBe(screen.getByRole("heading", { name: copy.es.fOkH }))
+})
+
+it("al volver de enviado con fAgain el foco va al campo Nombre", () => {
+  fs.state = { ...fs.state, succeeded: true }
+  const { rerender } = renderForm("es")
+  fs.reset.mockImplementation(() => { fs.state = { ...fs.state, succeeded: false } })
+  fireEvent.click(screen.getByRole("button", { name: copy.es.fAgain }))
+  rerender(
+    <LanguageProvider>
+      <ContactProvider>
+        <LangButtons />
+        <PickEquipo />
+        <ContactForm formId="abcd1234" />
+      </ContactProvider>
+    </LanguageProvider>
+  )
+  expect(document.activeElement).toBe(screen.getByLabelText(copy.es.fName))
+  fs.reset.mockImplementation(() => {})
+})
+
+it("el mail lleva el tipo como texto en español y el idioma de la página, aunque se vea en inglés", () => {
+  const { container } = renderForm("en")
+  fireEvent.click(screen.getByText("pick-equipo"))
+  expect(container.querySelector('select[name]')).toBeNull()
+  expect(container.querySelector('input[type="hidden"][name="tipo"]')).toHaveValue("Equipo dedicado")
+  expect(container.querySelector('input[type="hidden"][name="idioma"]')).toHaveValue("en")
+})

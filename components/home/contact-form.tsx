@@ -1,8 +1,9 @@
 "use client"
 
-import { useRef, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { useForm } from "@formspree/react"
 import { useLanguage } from "@/lib/i18n"
+import { copy as allCopy } from "@/lib/copy"
 import { useContactType, type ProjectType } from "@/lib/contact-context"
 import { CONTACT_EMAIL, FORMSPREE_FORM_ID } from "@/lib/site"
 
@@ -46,9 +47,25 @@ function UnconfiguredContactForm() {
 }
 
 function ContactFormView({ state, onSubmit, onReset }: ViewProps) {
-  const { copy } = useLanguage()
+  const { copy, language } = useLanguage()
   const { tipo, setTipo } = useContactType()
   const locked = useRef(false)
+  const okHeading = useRef<HTMLHeadingElement>(null)
+  const nameInput = useRef<HTMLInputElement>(null)
+  const focusNameNext = useRef(false)
+
+  // El formulario o el botón enfocado desaparecen al cambiar de estado: se mueve el foco para no perderlo.
+  useEffect(() => {
+    if (state.succeeded) {
+      okHeading.current?.focus()
+    } else if (focusNameNext.current) {
+      focusNameNext.current = false
+      nameInput.current?.focus()
+    }
+  }, [state.succeeded])
+
+  // El mail siempre lleva el tipo en español, sea cual sea el idioma en que se vio la página.
+  const tipoLabel = allCopy.es.tipos.find((o) => o.v === tipo)?.label ?? tipo
 
   if (state.succeeded) {
     return (
@@ -56,9 +73,18 @@ function ContactFormView({ state, onSubmit, onReset }: ViewProps) {
         <div className="flex size-[52px] items-center justify-center rounded-full bg-[#163322]">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FE0A9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
         </div>
-        <h3 className="m-0 text-[26px]">{copy.fOkH}</h3>
+        <h3 ref={okHeading} tabIndex={-1} className="m-0 text-[26px] outline-none">{copy.fOkH}</h3>
         <p className="m-0 max-w-[460px] text-[17px] leading-[1.55]" style={{ color: "#B8B9CC" }}>{copy.fOkP}</p>
-        <button type="button" className="ghost" onClick={onReset}>{copy.fAgain}</button>
+        <button
+          type="button"
+          className="ghost"
+          onClick={() => {
+            focusNameNext.current = true
+            onReset()
+          }}
+        >
+          {copy.fAgain}
+        </button>
       </div>
     )
   }
@@ -78,13 +104,15 @@ function ContactFormView({ state, onSubmit, onReset }: ViewProps) {
   return (
     <form onSubmit={submit} className="flex flex-col gap-[18px]">
       <input type="hidden" name="_subject" value={SUBJECT} />
+      <input type="hidden" name="tipo" value={tipoLabel} />
+      <input type="hidden" name="idioma" value={language} />
       <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
         <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <div className="two">
         <div className="fld">
           <label htmlFor="c-nombre">{copy.fName}</label>
-          <input id="c-nombre" name="nombre" type="text" autoComplete="name" required placeholder={copy.fNamePh} />
+          <input ref={nameInput} id="c-nombre" name="nombre" type="text" autoComplete="name" required placeholder={copy.fNamePh} />
         </div>
         <div className="fld">
           <label htmlFor="c-email">Email</label>
@@ -98,7 +126,7 @@ function ContactFormView({ state, onSubmit, onReset }: ViewProps) {
         </div>
         <div className="fld">
           <label htmlFor="c-tipo">{copy.fType}</label>
-          <select id="c-tipo" name="tipo" value={tipo} onChange={(e) => setTipo(e.target.value as ProjectType)}>
+          <select id="c-tipo" value={tipo} onChange={(e) => setTipo(e.target.value as ProjectType)}>
             {copy.tipos.map((o) => (
               <option key={o.v} value={o.v}>{o.label}</option>
             ))}
