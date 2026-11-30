@@ -1,27 +1,13 @@
-import { Header } from "@/components/header"
-import { HeroSection } from "@/components/hero-section"
-import { ProblemSection } from "@/components/problem-section"
-import { ServicesSection } from "@/components/services-section"
-import { IndustriesSection } from "@/components/industries-section"
-import { ProcessSection } from "@/components/process-section"
-import { SolutionsSection } from "@/components/solutions-section"
-import { WhySection } from "@/components/why-section"
-import { CtaSection } from "@/components/cta-section"
-import { Footer } from "@/components/footer"
+import { Header } from "@/components/home/header"
+import { Hero } from "@/components/home/hero"
+import { TrustStrip } from "@/components/home/trust-strip"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-bg text-ink">
       <Header />
-      <HeroSection />
-      <ProblemSection />
-      <ServicesSection />
-      <IndustriesSection />
-      <ProcessSection />
-      <SolutionsSection />
-      <WhySection />
-      <CtaSection />
-      <Footer />
+      <Hero />
+      <TrustStrip />
     </main>
   )
 }

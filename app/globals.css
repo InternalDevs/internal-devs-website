@@ -420,3 +420,20 @@
   .lift { transition: none; }
   .lift:hover { transform: none; }
 }
+
+/* ===== Rediseño: tipografía, enlaces, segmento de idioma y CTA ===== */
+@layer base {
+  a { color: var(--idv-accent); }
+  a:hover { opacity: .85; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.04; font-weight: 800; margin: 0; }
+  h2 { font-size: clamp(28px, 4.5vw, 42px); line-height: 1.15; font-weight: 800; margin: 0; }
+}
+.seg button { min-width: 44px; min-height: 40px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: #B8B9CC; }
+.seg button[aria-pressed="true"] { background: #F2F2F7; color: #0A0B1A; }
+.cta-lift { transition: transform .2s ease, box-shadow .2s ease; }
+.cta-lift:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .cta-lift { transition: none; }
+  .cta-lift:hover { transform: none; }
+}
