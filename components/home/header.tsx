@@ -2,9 +2,8 @@
 
 import { useState } from "react"
 import { useLanguage } from "@/lib/i18n"
+import { CALENDLY_URL } from "@/lib/site"
 import { ThemeToggle } from "./theme-toggle"
-
-export const CALENDLY_URL = "https://calendly.com/carlosid/30min"
 
 export function Header() {
   const { language, setLanguage, copy } = useLanguage()

@@ -1,7 +1,7 @@
 "use client"
 
 import { useLanguage } from "@/lib/i18n"
-import { CALENDLY_URL } from "./header"
+import { CALENDLY_URL } from "@/lib/site"
 import { HeroPanel } from "./hero-panel"
 
 export function Hero() {
