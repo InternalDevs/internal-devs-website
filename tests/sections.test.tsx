@@ -98,6 +98,13 @@ describe.each(["es", "en"] as const)("secciones de contenido (%s)", (lang) => {
     })
   })
 
+  it("cierre: #contacto tiene las tres frases fB1..fB3 y el formulario", () => {
+    const { container } = renderHome(lang)
+    const contacto = container.querySelector("#contacto") as HTMLElement
+    for (const s of [t.fB1, t.fB2, t.fB3]) expect(within(contacto).getByText(s)).toBeInTheDocument()
+    expect(contacto.querySelector("form")).not.toBeNull()
+  })
+
   it("ningún texto visible contiene {{", () => {
     const { container } = renderHome(lang)
     expect(container.textContent).not.toContain("{{")
