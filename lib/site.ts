@@ -1,6 +1,6 @@
-// ID del formulario de Formspree (lo último de https://formspree.io/f/XXXXXXXX). Es público por diseño.
-// Pendiente: el dueño crea el formulario con info@internaldevs.com. Vacío = el envío muestra error.
-export const FORMSPREE_FORM_ID = ""
+// ID del formulario de Formspree (https://formspree.io/f/mrpqwjbk, plan Free, llega a info@internaldevs.com).
+// Es público por diseño. Vacío = el envío muestra error sin llamar a la red.
+export const FORMSPREE_FORM_ID = "mrpqwjbk"
 export const CONTACT_EMAIL = "info@internaldevs.com"
 // Pendiente: el dueño todavía no entregó la URL del perfil de LinkedIn.
 export const LINKEDIN_URL = "#"
