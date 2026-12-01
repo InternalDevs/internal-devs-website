@@ -125,6 +125,22 @@
     .cta-lift { transition: none; }
     .cta-lift:hover { transform: none; }
   }
+
+  /* Formulario de contacto (docs/design/home-final.html, sección #contacto). Siempre sobre fondo oscuro. */
+  .ccols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: clamp(32px,6vw,80px); align-items: start; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  @media (max-width: 899px) { .ccols { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 559px) { .two { grid-template-columns: minmax(0,1fr); } }
+  .fld { display: flex; flex-direction: column; gap: 8px; min-width: 0; text-align: left; }
+  .fld label { font-size: 14px; font-weight: 600; color: #F2F2F7; }
+  .fld .opt { font-weight: 500; color: #A3A4BC; }
+  .fld input, .fld select, .fld textarea { font: inherit; font-size: 16px; color: #F2F2F7; background: #0F1126; border: 1px solid #3A3D5C; border-radius: 12px; padding: 13px 14px; min-height: 48px; box-sizing: border-box; width: 100%; }
+  .fld textarea { min-height: 132px; resize: vertical; line-height: 1.5; }
+  .fld input::placeholder, .fld textarea::placeholder { color: #8B8CA6; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid #A99FFF; outline-offset: 1px; border-color: #A99FFF; }
+  .send { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px; min-height: 52px; }
+  .send[disabled] { opacity: .7; cursor: progress; }
+  .ghost { border: 1px solid #3A3D5C; background: transparent; color: #F2F2F7; cursor: pointer; font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; min-height: 48px; }
 }
 
 /* ===== Rediseño: tipografía, enlaces, segmento de idioma y CTA ===== */

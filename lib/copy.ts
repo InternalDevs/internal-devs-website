@@ -1,6 +1,8 @@
 // Diccionario ES/EN de la home. Fuente: docs/design/home-final.html (renderVals > T).
 // Los marcadores entre corchetes ([24 h], [Confirmar ...]) los resuelve el dueño antes de publicar.
 
+import type { ProjectType } from "@/lib/contact-context"
+
 export type Language = "es" | "en"
 
 const es = {
@@ -59,8 +61,16 @@ const es = {
     { q: '¿Trabajan con agencias como subcontratistas?', a: 'Sí. Podemos trabajar bajo tu marca y sin contacto directo con tu cliente, si así lo prefieres.' }
   ],
   finalH2a: '¿Tienes un proyecto en mente?', finalH2b: 'Te damos precio y plazo.',
-  finalSub: '30 minutos, sin costo. Te respondemos en menos de [24 h], y si no podemos ayudarte, te lo decimos.',
-  finalCta: 'Agendar llamada', privacy: 'Privacidad'
+  finalSub: 'Cuéntanos qué necesitas. Te respondemos en menos de [24 h] con una invitación a una llamada de 30 minutos, sin costo. Si no podemos ayudarte, te lo decimos.',
+  fB1: 'Un humano del equipo lee cada mensaje.', fB2: 'Coordinamos la llamada por email, en tu horario.', fB3: 'Usamos tus datos solo para responderte.',
+  fDirect: '¿Prefieres escribir directo?', fName: 'Nombre', fNamePh: 'Tu nombre', fEmailPh: 'tu@empresa.com', fCompany: 'Empresa', fOptional: '(opcional)', fCompanyPh: 'Nombre de tu empresa',
+  fType: 'Tipo de proyecto',
+  tipos: [{ v: 'puntual', label: 'Proyecto puntual' }, { v: 'mvp', label: 'Producto o MVP' }, { v: 'equipo', label: 'Equipo dedicado' }, { v: 'nose', label: 'Todavía no lo sé' }] as { v: ProjectType; label: string }[],
+  fMsg: '¿Qué necesitas?', fMsgPh: 'Cuéntanos el proyecto, el plazo que tienes en mente y cualquier detalle que sirva.',
+  fReq: 'Todos los campos son obligatorios salvo Empresa.', fSend: 'Enviar mensaje', fSending: 'Enviando…',
+  fErr: 'No pudimos enviar el mensaje. Vuelve a intentarlo o escríbenos a',
+  fOkH: 'Recibimos tu mensaje.', fOkP: 'Te respondemos en menos de [24 h] desde info@internaldevs.com con una invitación a la llamada. Si no lo ves, revisa la carpeta de spam.', fAgain: 'Enviar otro mensaje',
+  privacy: 'Privacidad'
 }
 
 export type Copy = typeof es
@@ -121,8 +131,16 @@ const en = {
     { q: 'Do you work with agencies as subcontractors?', a: 'Yes. We can work under your brand, with no direct contact with your client if you prefer.' }
   ],
   finalH2a: 'Have a project in mind?', finalH2b: 'We will give you a price and a date.',
-  finalSub: '30 minutes, free. We reply in under [24 h], and if we cannot help, we tell you.',
-  finalCta: 'Book a call', privacy: 'Privacy'
+  finalSub: 'Tell us what you need. We reply in under [24 h] with an invite to a free 30-minute call. If we cannot help, we tell you.',
+  fB1: 'A person on our team reads every message.', fB2: 'We schedule the call by email, at a time that suits you.', fB3: 'We only use your details to reply to you.',
+  fDirect: 'Prefer to email us directly?', fName: 'Name', fNamePh: 'Your name', fEmailPh: 'you@company.com', fCompany: 'Company', fOptional: '(optional)', fCompanyPh: 'Your company name',
+  fType: 'Project type',
+  tipos: [{ v: 'puntual', label: 'Focused project' }, { v: 'mvp', label: 'Product or MVP' }, { v: 'equipo', label: 'Dedicated team' }, { v: 'nose', label: 'Not sure yet' }] as { v: ProjectType; label: string }[],
+  fMsg: 'What do you need?', fMsgPh: 'Tell us about the project, the timeline you have in mind and any details that help.',
+  fReq: 'All fields are required except Company.', fSend: 'Send message', fSending: 'Sending…',
+  fErr: 'We could not send your message. Try again or email us at',
+  fOkH: 'We got your message.', fOkP: 'We will reply in under [24 h] from info@internaldevs.com with an invite to the call. If you do not see it, check your spam folder.', fAgain: 'Send another message',
+  privacy: 'Privacy'
 } satisfies Copy
 
 export const copy: Record<Language, Copy> = { es, en }

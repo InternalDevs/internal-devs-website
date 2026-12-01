@@ -51,12 +51,14 @@ describe("header", () => {
     expect(screen.getAllByRole("navigation")).toHaveLength(1)
   })
 
-  it("el CTA apunta a Calendly con target _blank", () => {
-    wrap(<Header />)
-    const cta = screen.getByRole("link", { name: copy.es.cta })
-    expect(cta).toHaveAttribute("href", "https://calendly.com/carlosid/30min")
-    expect(cta).toHaveAttribute("target", "_blank")
-    expect(cta).toHaveAttribute("rel", expect.stringContaining("noopener"))
+  it("los CTA del encabezado y del hero llevan a #contacto en la misma pestaña", () => {
+    wrap(<><Header /><Hero /></>)
+    const ctas = screen.getAllByRole("link", { name: copy.es.cta })
+    expect(ctas.length).toBeGreaterThanOrEqual(2)
+    for (const cta of ctas) {
+      expect(cta).toHaveAttribute("href", "#contacto")
+      expect(cta).not.toHaveAttribute("target")
+    }
   })
 })
 

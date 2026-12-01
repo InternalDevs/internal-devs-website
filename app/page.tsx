@@ -10,9 +10,11 @@ import { CaseStudy } from "@/components/home/case-study"
 import { Faq } from "@/components/home/faq"
 import { Closing } from "@/components/home/closing"
 import { Footer } from "@/components/home/footer"
+import { ContactProvider } from "@/lib/contact-context"
 
 export default function Home() {
   return (
+    <ContactProvider>
     <div className="min-h-screen bg-bg text-ink">
       <Header />
       <main>
@@ -29,5 +31,6 @@ export default function Home() {
       </main>
       <Footer />
     </div>
+    </ContactProvider>
   )
 }

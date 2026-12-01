@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { useLanguage } from "@/lib/i18n"
-import { CALENDLY_URL } from "@/lib/site"
 import { ThemeToggle } from "./theme-toggle"
 
 export function Header() {
@@ -15,7 +14,7 @@ export function Header() {
     { href: "#casos", label: copy.nav3 },
     { href: "#faq", label: copy.nav4 },
   ]
-  const ctaProps = { href: CALENDLY_URL, target: "_blank", rel: "noopener noreferrer" } as const
+  const ctaProps = { href: "#contacto" } as const
 
   return (
     <div className="border-b border-[#1C1E36] bg-[#0A0B1A] text-[#F2F2F7]">
