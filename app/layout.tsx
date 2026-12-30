@@ -20,7 +20,7 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: 'InternalDevs | Software a medida, rápido y a precio cerrado',
+  title: 'InternalDevs | Software a medida, rápido y con precios claros',
   description: copy.es.heroSub,
   icons: {
     icon: [
